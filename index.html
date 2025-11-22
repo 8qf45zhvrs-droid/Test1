@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Fokus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <div>
+        <p class="eyebrow">Produktivität</p>
+        <h1>Pomodoro Fokus</h1>
+        <p class="lead">Inspiriert von focus-now.app: Schnelle Umschaltung der Phasen, klarer Fortschritt und sofort startklar.</p>
+      </div>
+      <div class="session-count" aria-live="polite">
+        <p>Erledigte Pomodoros</p>
+        <strong id="completed-count">0</strong>
+        <small id="long-break-hint">Nächste lange Pause nach Runde 4</small>
+      </div>
+    </header>
+
+    <nav class="mode-switcher" aria-label="Moduswahl">
+      <button class="mode-switcher__btn is-active" data-state="work">Fokus</button>
+      <button class="mode-switcher__btn" data-state="shortBreak">Kurze Pause</button>
+      <button class="mode-switcher__btn" data-state="longBreak">Lange Pause</button>
+    </nav>
+
+    <section class="card timer-card" aria-live="polite">
+      <div class="timer-card__header">
+        <div class="chip" id="state-label">Arbeitsphase</div>
+        <div class="chip chip--muted" id="cycle-label">Runde 1</div>
+      </div>
+
+      <div class="timer-wrap">
+        <div class="progress" role="presentation">
+          <div class="progress__ring" id="progress-ring">
+            <div class="progress__inner">
+              <div class="timer" role="timer" aria-atomic="true" aria-live="assertive">
+                <span id="timer-minutes">25</span>
+                <span class="colon">:</span>
+                <span id="timer-seconds">00</span>
+              </div>
+              <p class="subtext" id="up-next">Nächste Phase: Kurze Pause</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="start-pause" class="button button--primary">Start</button>
+        <button id="reset" class="button button--ghost">Zurücksetzen</button>
+        <button id="skip" class="button button--ghost">Überspringen</button>
+      </div>
+
+      <div class="toggles">
+        <label class="toggle">
+          <input type="checkbox" id="auto-start" checked />
+          <span class="toggle__visual" aria-hidden="true"></span>
+          <span>Auto-Start nächste Phase</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="sound" checked />
+          <span class="toggle__visual" aria-hidden="true"></span>
+          <span>Signalton beim Wechsel</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card settings-card" aria-label="Einstellungen">
+      <div class="settings-card__header">
+        <div>
+          <h2>Einstellungen</h2>
+          <p>Passe Dauern und Intervalle an. Änderungen greifen ab der nächsten Phase.</p>
+        </div>
+        <div class="badge" id="streak-info">Tagesfokus: 0</div>
+      </div>
+      <form class="settings" id="settings-form">
+        <label class="field">
+          <span>Arbeitsphase (Minuten)</span>
+          <input type="number" id="work-duration" min="5" max="60" step="1" value="25" />
+        </label>
+        <label class="field">
+          <span>Kurze Pause (Minuten)</span>
+          <input type="number" id="short-break-duration" min="1" max="30" step="1" value="5" />
+        </label>
+        <label class="field">
+          <span>Lange Pause (Minuten)</span>
+          <input type="number" id="long-break-duration" min="5" max="60" step="1" value="15" />
+        </label>
+        <label class="field">
+          <span>Runden bis lange Pause</span>
+          <input type="number" id="long-break-interval" min="2" max="8" step="1" value="4" />
+        </label>
+        <button type="submit" class="button button--primary button--full">Speichern</button>
+      </form>
+    </section>
+
+    <section class="card info-card">
+      <h2>Flow behalten</h2>
+      <ul class="info-list">
+        <li><strong>Fokus jetzt:</strong> Starte direkt, die nächste Pause ist im Blick.</li>
+        <li><strong>Auto-Start:</strong> Lass die App automatisch in Pause oder Fokus springen.</li>
+        <li><strong>Überspringen:</strong> Wenn du früher fertig bist, wechsel sofort.</li>
+        <li><strong>Streak:</strong> Jeder Pomodoro erhöht deinen Tagesfokus.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
